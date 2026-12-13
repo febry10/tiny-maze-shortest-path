@@ -1,18 +1,17 @@
 import os
-I=os.environ.get('MAKEFUN_INPUT_DIR')or'/input'
-O=os.environ.get('MAKEFUN_OUTPUT_DIR')or'/output'
+I=os.environ.get('MAKEFUN_INPUT_DIR','/input')
+O=I[:-5]+'output'
 n=os.listdir(I)[0]
 L=open(I+'/'+n).read().split()
-t=int(L[0]);p=1;A=[]
-while t:
- t-=1
+p=1;A=[]
+for _ in range(int(L[0])):
  r,c=map(int,L[p:p+2]);p+=2
  g='#'.join(L[p:p+r]);p+=r
- s=g.find('S');e=g.find('E')
- q=[s];d={s:0};h=0
- while h<len(q):
-  x=q[h];h+=1
-  for y in(x-1,x+1,x-c-1,x+c+1):
-   if 0<=y<len(g) and g[y]!='#' and y not in d:d[y]=d[x]+1;q+=[y]
- A.append(str(d.get(e,-1)))
-open(O+'/'+n[:-2]+'out','w').write('\n'.join(A)+'\n')
+ s,e=map(g.find,'SE')
+ f={s};v=f;d=0
+ while f:
+  if e in f:break
+  f={y for x in f for y in(x-1,x+1,x-c-1,x+c+1)if 0<=y<len(g)and g[y]!='#'and y not in v};v|=f;d+=1
+ else:d=-1
+ A+=str(d),
+open(O+'/'+n[:-2]+'out','w').write('\n'.join(A))
