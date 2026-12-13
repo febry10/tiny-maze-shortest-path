@@ -1,6 +1,6 @@
 import os
 I=os.environ.get('MAKEFUN_INPUT_DIR','/input')
-O=I[:-5]+'output'
+O=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
 n=os.listdir(I)[0]
 L=open(I+'/'+n).read().split()
 p=1;A=[]
